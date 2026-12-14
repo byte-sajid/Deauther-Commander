@@ -402,7 +402,7 @@ and accessibility):
 ---
 
 ## 7. Launch checklist
-- [ ] Upload `docs/images/social-preview.png` as the repo social preview
+- [ ] Upload `docs/images/banner-og.png` as the repo social preview
 - [ ] Set the 350-char About text + topics
 - [ ] Create the **v1.3.0** release and attach APK, BIN, `SHA256SUMS.txt`
 - [ ] Publish the source repo (or attach `source.zip`) so GPLv3 is satisfied
@@ -421,7 +421,8 @@ All committed under `docs/marketing/`:
 
 | File | Size | Use it for |
 |---|---|---|
-| `og-card.png` | 1200×630 | X/Twitter card, LinkedIn link preview, Open Graph |
+| `og-card.png` | 1200×630 | X/Twitter card, LinkedIn link preview (app-focused variant) |
+| `banner-og.png` | 1200×630 | **Open Graph / link unfurl** — the banner artwork at OG dimensions |
 | `square-1080.png` | 1080×1080 | Instagram / Facebook / LinkedIn feed post |
 | `story-1080x1920.png` | 1080×1920 | Instagram / TikTok / YouTube Shorts story |
 | `demo.gif` | 420×900 | README hero, Discord embed, forum post |
@@ -436,7 +437,7 @@ generator script and re-running it with the screenshots in
 
 ### Where each asset goes
 
-- **GitHub repo** → Settings → General → Social preview: `docs/images/social-preview.png`
+- **GitHub repo** → Settings → General → Social preview: `docs/images/banner-og.png`
 - **X pinned post** → `og-card.png`
 - **Instagram feed** → `square-1080.png`
 - **Instagram / TikTok story** → `story-1080x1920.png`
