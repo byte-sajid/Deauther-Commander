@@ -141,32 +141,97 @@ wifi-scanner educational lab-tool kotlin java
 
 ### LinkedIn
 
-> **A wireless assessment lab that fits in your pocket**
+**Post (main — paste as-is; line breaks matter):**
+
+> Most wireless testing tools assume you have a laptop, a monitor-mode adapter,
+> and an afternoon to spend on drivers.
 >
-> I've been working on a small tooling project and just open-sourced it.
+> I wanted to see what it looks like when the phone in your pocket is the entire
+> console.
 >
-> Deauther Commander is a two-part kit for the RTL8720dn / AmebaD (BW16)
-> platform: a serial-CLI firmware and a native Android console that talks to it
-> over USB OTG.
+> So I built Deauther Commander: open-source firmware for the RTL8720dn / BW16
+> board, plus a native Android app that talks to it over USB OTG.
 >
-> Why it's interesting from an engineering standpoint:
+> What it actually does:
+> • Scans 2.4 and 5 GHz, de-duplicates the AP list, filters by band and signal
+> • Runs a frame scheduler with an on-board auto-stop timer (1–3600 s)
+> • Streams 1 Hz telemetry into a live dashboard with a rate sparkline
+> • Persists tuning to NVS and exports sessions to CSV / JSON
+> • Keeps a raw serial console for anything the UI doesn't cover
 >
-> • **Board-side scheduling** — the auto-stop timer lives in firmware, so an
->   assessment run survives the phone screen turning off.
-> • **One protocol, four screens** — Monitor, Networks, Control and Console all
->   share a single serial session, with a versioned protocol (1.2.0) and a
->   polling fallback for older firmware.
-> • **Zero backend** — no cloud, no account, no telemetry, and no internet
->   permission in the manifest. The app talks only to the board.
-> • **Reproducible releases** — signed APK, checksummed firmware image, GPLv3
->   source published alongside.
+> The decisions I care about most:
+> → No cloud, no account, no telemetry, and no INTERNET permission in the
+>   manifest. The app can only talk to the board on the other end of the cable.
+> → The timer lives in firmware, not the UI. Close the app and the run still
+>   stops on schedule.
+> → One versioned protocol, four screens. Older firmware falls back to polling
+>   instead of breaking.
 >
-> It's built for coursework, lab work and authorized network testing — the kind
-> of tool you point at your own infrastructure to see how it behaves.
+> Stack: Realtek AmebaD Arduino core for the firmware, Java/Android (min SDK 21)
+> for the app, usb-serial-for-android for transport. GPLv3, signed APK,
+> checksummed firmware image.
 >
-> Repo (binaries + docs): github.com/byte-sajid/Deauther-Commander
+> The intended use is coursework, lab work, and testing networks you own or have
+> written permission to assess. Deauth frames against infrastructure you don't
+> control is a criminal offence in most jurisdictions — that is not what this is
+> for.
 >
-> #embedded #android #networking #opensource #securityengineering
+> Repo and binaries in the comments. Feedback welcome, especially on the
+> protocol design.
+>
+> #embedded #android #networking #opensource #securityengineering #iot
+
+**Short variant (if you want a lower-commitment post):**
+
+> A wireless lab that fits in your pocket.
+>
+> Deauther Commander: open-source firmware for the RTL8720dn / BW16 board plus a
+> native Android console over USB OTG.
+>
+> → 2.4/5 GHz scan and AP list
+> → frame scheduler with an on-board auto-stop timer
+> → live dashboard, session history, CSV/JSON export
+> → no cloud, no account, no INTERNET permission
+>
+> GPLv3, signed APK, checksummed firmware image.
+>
+> For coursework, lab work, and networks you own or have written permission to
+> test.
+>
+> #embedded #android #opensource #networking
+
+**First comment (post it yourself right after publishing — links in the body
+suppress reach):**
+
+> Repo, firmware image and signed APK:
+> https://github.com/byte-sajid/Deauther-Commander
+>
+> GPLv3. Flash steps, checksums and the signing certificate are in the README.
+
+**Image order for the post (carousel — LinkedIn shows 4 before "see more"):**
+
+1. `square-1080.png` — the hook card (title + phone)
+2. `monitor.png` — live dashboard
+3. `networks.png` — AP list
+4. `control.png` — tuning
+5. `console.png` — raw CLI
+
+**Alt text per image** (paste into the image description field, it helps reach
+and accessibility):
+
+1. "Deauther Commander promotional card: title, BW16 logo and a phone showing the app."
+2. "Monitor tab showing state, frames, rate and targets tiles above Scan, Start attack and Stop buttons."
+3. "Networks tab showing a searchable access point list with 2.4 GHz, 5 GHz and strong-signal filters."
+4. "Control tab showing frames per burst, delay, reason code, auto-stop timer and LED toggles."
+5. "Console tab showing a raw serial log with quick command chips and a Latest button."
+
+**Posting notes**
+
+- Publish Tue–Thu, 8–10 am in your audience's timezone.
+- Reply to every comment within the first two hours; LinkedIn weights early
+  engagement heavily.
+- Don't edit the post in the first hour (edits can reset distribution).
+- Don't put the repo link in the body — first comment only.
 
 ### Reddit — r/netsecstudents, r/embedded, r/androidapps
 
