@@ -54,7 +54,7 @@ Copy-paste launch material for **https://github.com/byte-sajid/Deauther-Commande
 
 ## 3. GitHub repo settings
 
-**About / description (≤350 chars, 347 used):**
+**About / description (≤350 chars, 342 used):**
 
 ```
 RTL8720dn/BW16 (AmebaD) deauther firmware + Deauther Commander Android USB-OTG app. Features 2.4/5GHz scanning, deauth scheduler, serial CLI 1.2.0, tabbed dashboard, splash screen, auto-connect, live console, session history, CSV/JSON export and background operation. Strictly for education and authorized security testing only. by byte-sajid
