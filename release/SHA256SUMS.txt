@@ -1,0 +1,2 @@
+3325dbc7cb5f5c00d8dc1e027882781e6852cefe0733d043a451b5dbab66fcdc  DeautherCommander-1.3.0.apk
+2ef4f8a919756007e482f1d90bab3354d7541ca75dd43ea0d027e27b2e001edf  RTL8720dn-Deauther-firmware-1.2.0-bw16.bin
