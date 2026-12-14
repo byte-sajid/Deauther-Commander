@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deauther Commander — RTL8720dn / BW16 firmware + Android console</title>
+<meta name="description" content="RTL8720dn / BW16 (AmebaD) wireless assessment firmware with an Android USB-OTG console. 2.4/5 GHz scan, frame scheduler, live dashboard, console, history and export. Educational and authorized testing only.">
+<meta property="og:title" content="Deauther Commander">
+<meta property="og:description" content="A wireless assessment lab in your pocket — BW16 firmware + Android USB-OTG console. Educational use only.">
+<meta property="og:image" content="marketing/og-card.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0E13">
+<link rel="icon" href="images/icon.png">
+<style>
+  :root{
+    --bg:#070a0e; --bg2:#0a0e13; --panel:#0f151d; --panel2:#131b25;
+    --line:#1f2b39; --text:#edf3fa; --muted:#8b9cb0; --green:#2ed573;
+    --green-dim:#1f5f3c; --blue:#3db7ff; --amber:#ffb020; --red:#ff4d5e;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 500px at 15% -10%,rgba(46,213,115,.13),transparent 60%),
+                     radial-gradient(700px 400px at 95% 5%,rgba(61,183,255,.08),transparent 60%);
+    background-repeat:no-repeat;
+  }
+  a{color:var(--green);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono)}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);
+    background:rgba(7,10,14,.78);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:12px;height:60px}
+  .nav-in img{width:30px;height:30px;border-radius:8px}
+  .nav-in b{font-size:15px;letter-spacing:.02em}
+  .nav-in b span{color:var(--green)}
+  .nav-links{margin-left:auto;display:flex;gap:20px;font-size:14px;color:var(--muted)}
+  .nav-links a{color:var(--muted)}
+  .nav-links a:hover{color:var(--text);text-decoration:none}
+  @media(max-width:720px){.nav-links{display:none}}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:72px 0 40px}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;gap:32px;padding:44px 0 20px;text-align:center}}
+  .tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--green);
+    border:1px solid rgba(46,213,115,.28);background:rgba(46,213,115,.07);
+    padding:6px 12px;border-radius:999px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(46,213,115,.15)}
+  h1{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 8px;font-weight:800}
+  h1 em{font-style:normal;color:var(--green)}
+  .sub{color:var(--muted);font-size:17px;max-width:46ch}
+  @media(max-width:900px){.sub{margin-left:auto;margin-right:auto}}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+  @media(max-width:900px){.badges{justify-content:center}}
+  .badge{font-family:var(--mono);font-size:12px;padding:5px 11px;border-radius:999px;
+    border:1px solid var(--line);background:var(--panel);color:var(--text)}
+  .badge.g{color:var(--green);border-color:rgba(46,213,115,.3);background:rgba(46,213,115,.07)}
+  .badge.b{color:var(--blue);border-color:rgba(61,183,255,.3);background:rgba(61,183,255,.07)}
+  .badge.a{color:var(--amber);border-color:rgba(255,176,32,.3);background:rgba(255,176,32,.07)}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  @media(max-width:900px){.cta{justify-content:center}}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:10px;
+    font-weight:650;font-size:15px;border:1px solid transparent;transition:.16s}
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .btn-primary{background:var(--green);color:#04150a;box-shadow:0 8px 24px -8px rgba(46,213,115,.6)}
+  .btn-ghost{background:var(--panel);border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:#2b3b4d}
+  .hero-shot{position:relative;display:flex;justify-content:center}
+  .hero-shot img{width:min(300px,72vw);border-radius:26px;border:1px solid #22303e;
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 90px -30px rgba(46,213,115,.35)}
+  .glow{position:absolute;inset:auto;width:340px;height:340px;border-radius:50%;
+    background:rgba(46,213,115,.16);filter:blur(90px);z-index:-1}
+
+  /* sections */
+  section{padding:64px 0}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+  h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.01em;margin:0 0 10px;font-weight:750}
+  .lead{color:var(--muted);max-width:62ch;margin:0 0 32px}
+
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.g3,.g4{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);
+    border-radius:14px;padding:20px}
+  .card h3{margin:0 0 6px;font-size:15px;letter-spacing:.01em}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .ico{width:34px;height:34px;color:var(--green);border-radius:9px;display:grid;place-items:center;margin-bottom:12px;
+    background:rgba(46,213,115,.1);border:1px solid rgba(46,213,115,.22);font-size:16px}
+
+  /* shots */
+  .shots{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  @media(max-width:900px){.shots{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:560px){.shots{grid-template-columns:repeat(2,1fr)}}
+  .shot{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+  .shot img{width:100%;border-radius:8px;display:block}
+  .shot span{display:block;text-align:center;font-family:var(--mono);font-size:11px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 0 2px}
+
+  /* downloads */
+  .dl{width:100%;border-collapse:collapse;font-size:14px;overflow:hidden;border-radius:12px}
+  .dl th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line)}
+  .dl td{padding:14px;border-bottom:1px solid var(--line);background:var(--panel)}
+  .dl tr:last-child td{border-bottom:none}
+  .dl .hash{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+
+  /* steps */
+  .steps{counter-reset:s;display:grid;gap:14px}
+  .step{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start}
+  .step::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;
+    display:grid;place-items:center;background:rgba(46,213,115,.1);border:1px solid rgba(46,213,115,.3);
+    color:var(--green);font-family:var(--mono);font-size:13px}
+  .step b{display:block;margin-bottom:2px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+  code{font-family:var(--mono);font-size:.9em;background:#0b1119;border:1px solid var(--line);
+    padding:1px 6px;border-radius:5px;color:#cfe3f5}
+
+  /* warning */
+  .warn{border:1px solid rgba(255,176,32,.35);background:rgba(255,176,32,.06);
+    border-left:4px solid var(--amber);border-radius:10px;padding:18px 20px}
+  .warn b{color:var(--amber)}
+  .warn p{margin:6px 0 0;color:#d9c9ae;font-size:14px}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 52px;color:var(--muted);font-size:14px}
+  .foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+  .foot a{color:var(--muted)}
+  .foot a:hover{color:var(--text);text-decoration:none}
+  .ico svg{width:18px;height:18px}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <img src="images/icon.png" alt="">
+    <b>DEAUTHER <span>COMMANDER</span></b>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#download">Download</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/byte-sajid/Deauther-Commander">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div>
+      <span class="tag"><span class="dot"></span> Open source · GPLv3</span>
+      <h1>Your Wi-Fi lab,<br><em>in your pocket.</em></h1>
+      <p class="sub">RTL8720dn / AmebaD (BW16) firmware plus a native Android console over
+      USB OTG. Scan, monitor and document your own network — no laptop, no cloud, no
+      internet permission.</p>
+      <div class="badges">
+        <span class="badge g">firmware 1.2.0</span>
+        <span class="badge b">app 1.3.0</span>
+        <span class="badge">protocol 1.2.0</span>
+        <span class="badge a">educational use only</span>
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary" href="#download">⬇ Download</a>
+        <a class="btn btn-ghost" href="https://github.com/byte-sajid/Deauther-Commander">★ View source</a>
+      </div>
+    </div>
+    <div class="hero-shot">
+      <div class="glow"></div>
+      <img src="screenshots/monitor.png" alt="Monitor tab">
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="eyebrow">What it does</div>
+    <h2>Firmware on the board. Dashboard on the phone.</h2>
+    <p class="lead">The board handles scanning and scheduling; the app gives you the
+    interface. One serial session is shared across four tabs, and the auto-stop timer
+    lives in firmware so a run survives the screen turning off.</p>
+
+    <div class="grid g3">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor" stroke="none"/></svg></div><h3>2.4 + 5 GHz scan</h3>
+        <p>De-duplicated access-point list with search, band filter and signal strength sorting.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5"/><path d="M9.5 3h5"/></svg></div><h3>On-board timer</h3>
+        <p>Auto-stop between 1 and 3600 seconds, scheduled by the firmware — not the phone.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="12" width="3" height="5" rx="1"/><rect x="12" y="8" width="3" height="9" rx="1"/><rect x="17" y="5" width="3" height="12" rx="1"/></svg></div><h3>Live dashboard</h3>
+        <p>State, frames, frames per second, targets, a rate sparkline and the countdown.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="9" cy="6" r="2" fill="#0f151d"/><circle cx="15" cy="12" r="2" fill="#0f151d"/><circle cx="8" cy="18" r="2" fill="#0f151d"/></svg></div><h3>Tuning &amp; persistence</h3>
+        <p>Frames per burst, delay, reason code, LED control — saved to NVS with <code>save</code>.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><rect x="8" y="13" width="8" height="6" rx="1"/></svg></div><h3>History &amp; export</h3>
+        <p>Per-run duration, targets, frames, average and peak rate. Export to text, CSV or JSON.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/><circle cx="12" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg></div><h3>Local only</h3>
+        <p>No internet permission, no account, no telemetry. The app talks to the board and nothing else.</p></div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="eyebrow">Screenshots</div>
+    <h2>Five screens, one cable</h2>
+    <p class="lead">Splash, Monitor, Networks, Control and Console.</p>
+    <div class="shots">
+      <figure class="shot"><img src="screenshots/splash.png" alt="Splash"><span>Splash</span></figure>
+      <figure class="shot"><img src="screenshots/monitor.png" alt="Monitor"><span>Monitor</span></figure>
+      <figure class="shot"><img src="screenshots/networks.png" alt="Networks"><span>Networks</span></figure>
+      <figure class="shot"><img src="screenshots/control.png" alt="Control"><span>Control</span></figure>
+      <figure class="shot"><img src="screenshots/console.png" alt="Console"><span>Console</span></figure>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="eyebrow">Download</div>
+    <h2>Binaries and checksums</h2>
+    <p class="lead">Always prefer the
+      <a href="https://github.com/byte-sajid/Deauther-Commander/releases/latest">Releases page</a>
+      for the newest build. Verify the SHA-256 before flashing.</p>
+
+    <div class="tablewrap">
+      <table class="dl">
+        <thead><tr><th>File</th><th>Version</th><th>Size</th><th>SHA-256</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="https://github.com/byte-sajid/Deauther-Commander/releases/latest">DeautherCommander-1.3.0.apk</a></td>
+            <td>App 1.3.0</td><td>129 KB</td>
+            <td class="hash">3325dbc7…ab66fcdc</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/byte-sajid/Deauther-Commander/releases/latest">RTL8720dn-Deauther-firmware-1.2.0-bw16.bin</a></td>
+            <td>Firmware 1.2.0</td><td>700 KB</td>
+            <td class="hash">2ef4f8a9…2e001edf</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="lead" style="margin-top:20px;font-size:13px">
+      APK signing certificate SHA-256:
+      <code style="word-break:break-all">B0:C0:75:84:A1:A9:16:19:64:80:CE:24:D5:10:DF:CE:3D:20:B7:29:2A:D9:08:CA:70:42:17:09:A5:BE:E6:38</code>
+    </p>
+  </section>
+
+  <section id="install">
+    <div class="eyebrow">Get running</div>
+    <h2>Flash, install, plug in</h2>
+    <p class="lead">About five minutes if the board is already out of the box.</p>
+
+    <div class="grid g3">
+      <div class="card">
+        <h3 style="margin-bottom:14px">1 · Flash the board</h3>
+        <div class="steps">
+          <div class="step"><div><b>Open a flashing tool</b><p>Ameba Flash Tool / Image Tool, or the Ai-Thinker BW16 utility.</p></div></div>
+          <div class="step"><div><b>Select the image</b><p>Use the combined <code>km0_km4_image2.bin</code> file from the release.</p></div></div>
+          <div class="step"><div><b>Address &amp; baud</b><p>Download address <code>0x08000000</code>, baud <code>115200</code>.</p></div></div>
+          <div class="step"><div><b>Bootloader mode, flash, reset</b><p>The console prints <code>READY cli=1.2.0</code>.</p></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:14px">2 · Install the app</h3>
+        <div class="steps">
+          <div class="step"><div><b>Copy the APK</b><p>Or run <code>adb install -r</code>.</p></div></div>
+          <div class="step"><div><b>Allow unknown sources</b><p>Only for the file manager or browser you use.</p></div></div>
+          <div class="step"><div><b>Open Deauther Commander</b><p>The splash screen boots into the Monitor tab.</p></div></div>
+          <div class="step"><div><b>Grant the USB prompt</b><p>Accept it once; the app remembers the adapter.</p></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:14px">3 · Connect</h3>
+        <div class="steps">
+          <div class="step"><div><b>Use a real OTG cable</b><p>Charge-only cables will not enumerate.</p></div></div>
+          <div class="step"><div><b>Wait for the dot</b><p>Grey offline · blue handshake · green ready · pulsing red running.</p></div></div>
+          <div class="step"><div><b>No auto-connect?</b><p>Use <i>Menu → Choose USB device</i> or <i>Control → Reconnect</i>.</p></div></div>
+          <div class="step"><div><b>Supported chips</b><p>CH340, CP210x, FTDI and CDC-ACM.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="warn">
+      <b>⚠ Educational and authorized testing only.</b>
+      <p>Use Deauther Commander exclusively on networks you own or have explicit written
+      permission to assess. Transmitting deauthentication frames against networks you do
+      not control may be a criminal offence in your jurisdiction. The software is provided
+      “as is”, without warranty of any kind. You are solely responsible for your actions.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <b style="color:var(--text)">Deauther Commander</b> by
+        <a href="mailto:byte.sajid09@gmail.com">byte-sajid</a> ·
+        <a href="https://github.com/byte-sajid/Deauther-Commander/blob/main/LICENSE">GPLv3</a>
+      </div>
+      <div>
+        Built on <a href="https://github.com/tesa-klebeband/RTL8720dn-Deauther">tesa-klebeband/RTL8720dn-Deauther</a>
+        · <a href="https://github.com/mik3y/usb-serial-for-android">usb-serial-for-android</a>
+      </div>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>

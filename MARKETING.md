@@ -337,7 +337,6 @@ wifi-scanner educational lab-tool kotlin java
 ---
 
 ## 7. Launch checklist
-
 - [ ] Upload `docs/images/social-preview.png` as the repo social preview
 - [ ] Set the 350-char About text + topics
 - [ ] Create the **v1.3.0** release and attach APK, BIN, `SHA256SUMS.txt`
@@ -348,3 +347,32 @@ wifi-scanner educational lab-tool kotlin java
 - [ ] Show HN on a weekday morning (US time)
 - [ ] Reply to every technical question for the first 48 h
 - [ ] Add a `SECURITY.md` + issue template before the traffic spike
+
+---
+
+## 8. Ready-made graphics
+
+All committed under `docs/marketing/`:
+
+| File | Size | Use it for |
+|---|---|---|
+| `og-card.png` | 1200×630 | X/Twitter card, LinkedIn link preview, Open Graph |
+| `square-1080.png` | 1080×1080 | Instagram / Facebook / LinkedIn feed post |
+| `story-1080x1920.png` | 1080×1920 | Instagram / TikTok / YouTube Shorts story |
+| `demo.gif` | 420×900 | README hero, Discord embed, forum post |
+
+Landing page: `docs/index.html` — enable **Settings → Pages → Deploy from
+branch → `main` / `/docs`** and it goes live at
+`https://byte-sajid.github.io/Deauther-Commander/`.
+
+Regenerate any of them by editing the palette constants at the top of the
+generator script and re-running it with the screenshots in
+`docs/screenshots/`.
+
+### Where each asset goes
+
+- **GitHub repo** → Settings → General → Social preview: `docs/images/social-preview.png`
+- **X pinned post** → `og-card.png`
+- **Instagram feed** → `square-1080.png`
+- **Instagram / TikTok story** → `story-1080x1920.png`
+- **README** → `demo.gif` (already embedded)

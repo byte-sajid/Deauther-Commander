@@ -15,6 +15,7 @@
   <img alt="Android App" src="https://img.shields.io/badge/Android%20App-1.3.0-2ED573?style=for-the-badge&logo=android&logoColor=white" />
   <img alt="Protocol" src="https://img.shields.io/badge/Protocol-1.2.0-B388FF?style=for-the-badge" />
   <img alt="Educational use only" src="https://img.shields.io/badge/Use-Educational%20Only-FFB020?style=for-the-badge" />
+  <a href="https://byte-sajid.github.io/Deauther-Commander/"><img alt="Website" src="https://img.shields.io/badge/Website-Landing%20Page-3DB7FF?style=for-the-badge&logo=githubpages&logoColor=white" /></a>
 </p>
 
 <p align="center">
@@ -107,6 +108,10 @@ B0:C0:75:84:A1:A9:16:19:64:80:CE:24:D5:10:DF:CE:3D:20:B7:29:2A:D9:08:CA:70:42:17
 ---
 
 ## 📸 Screenshots
+
+<p align="center">
+  <img src="docs/marketing/demo.gif" width="260" alt="Tabs demo" />
+</p>
 
 <table>
   <tr>
