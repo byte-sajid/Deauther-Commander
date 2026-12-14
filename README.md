@@ -10,13 +10,15 @@ Developed by **[byte-sajid](mailto:byte.sajid09@gmail.com)**
 
 ## Download
 
-Grab the latest files from the [**Releases page**](https://github.com/byte-sajid/Deauther-Commander/releases/latest).
+Download from the [`release/`](release/) folder (also attached to the
+[Releases page](https://github.com/byte-sajid/Deauther-Commander/releases/latest)
+when published).
 
 | File | Size | Version |
 |---|---|---|
-| `DeautherCommander-1.3.0.apk` | 129 KB | Android app **1.3.0** |
-| `RTL8720dn-Deauther-firmware-1.2.0-bw16.bin` | 700 KB | Firmware **1.2.0** (protocol 1.2.0) |
-| `SHA256SUMS.txt` | — | checksums for both files |
+| [`DeautherCommander-1.3.0.apk`](release/DeautherCommander-1.3.0.apk) | 129 KB | Android app **1.3.0** |
+| [`RTL8720dn-Deauther-firmware-1.2.0-bw16.bin`](release/RTL8720dn-Deauther-firmware-1.2.0-bw16.bin) | 700 KB | Firmware **1.2.0** (protocol 1.2.0) |
+| [`SHA256SUMS.txt`](release/SHA256SUMS.txt) | — | checksums for both files |
 
 Verify the download:
 
